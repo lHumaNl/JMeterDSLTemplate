@@ -1,0 +1,19 @@
+httpDefaults:
+  protocol: "${baseProtocol}"
+  host: "${baseHost}"
+  port: "${basePort}"
+jtl:
+  path: build/results/load/run.jtl
+  allFields: false
+  saveAsXml: false
+influx:
+  protocol: http
+  host: localhost
+  port: "8086"
+  endpoint: /write
+  database: jmeter
+  application: application-api
+  measurement: jmeter
+  samplersRegex: ".*"
+  customTags:
+    environment: example

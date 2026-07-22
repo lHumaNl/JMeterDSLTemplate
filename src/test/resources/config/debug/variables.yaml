@@ -1,0 +1,4 @@
+baseProtocol: http
+baseHost: localhost
+basePort: 8080
+requestId: "${__UUID()}"

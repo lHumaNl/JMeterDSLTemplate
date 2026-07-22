@@ -1,0 +1,18 @@
+threadGroups:
+  application-create:
+    maxThreads: 5
+    stages:
+      - iterationsPerSecond: 1
+        ramp: 1s
+        hold: 10s
+  application-read:
+    threads: 1
+    iterations: 1
+setupThreadGroups:
+  prepare-data:
+    threads: 1
+    iterations: 1
+teardownThreadGroups:
+  cleanup:
+    threads: 1
+    iterations: 1

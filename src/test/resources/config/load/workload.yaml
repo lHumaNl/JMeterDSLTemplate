@@ -1,0 +1,13 @@
+threadGroups:
+  application-create:
+    maxThreads: 100
+    stages:
+      - iterationsPerSecond: 5
+        ramp: 30s
+        hold: 5m
+      - iterationsPerSecond: 10
+        ramp: 30s
+        hold: 10m
+  application-read:
+    threads: 5
+    iterations: 20

@@ -1,0 +1,75 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.human.performance'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation('us.abstracta.jmeter:jmeter-java-dsl:2.2') {
+        exclude group: 'org.apache.jmeter', module: 'bom'
+    }
+    testImplementation platform('org.junit:junit-bom:5.13.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.yaml:snakeyaml:2.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    maxParallelForks = 1
+    systemProperty 'file.encoding', 'UTF-8'
+    systemProperty 'user.language', 'en'
+    systemProperty 'user.country', 'US'
+    testLogging {
+        events 'failed', 'skipped'
+        exceptionFormat = 'full'
+    }
+}
+
+test {
+    useJUnitPlatform {
+        excludeTags 'load'
+    }
+}
+
+def registerLoadTask = { String taskName, String tag ->
+    tasks.register(taskName, Test) {
+        group = 'verification'
+        description = "Runs load plans tagged with '${tag}'"
+        useJUnitPlatform {
+            includeTags "load & ${tag}"
+        }
+        minHeapSize = '1g'
+        maxHeapSize = '2g'
+        doNotTrackState('Load tests must execute on every invocation')
+        shouldRunAfter test
+    }
+}
+
+registerLoadTask('loadCode', 'code')
+
+def loadYamlTask = registerLoadTask('loadYaml', 'yaml')
+loadYamlTask.configure {
+    def configFile = providers.gradleProperty('load.config')
+    doFirst {
+        if (!configFile.isPresent()) {
+            throw new GradleException('loadYaml requires -Pload.config=<test-plan.yaml>')
+        }
+        systemProperty 'load.config', configFile.get()
+    }
+}

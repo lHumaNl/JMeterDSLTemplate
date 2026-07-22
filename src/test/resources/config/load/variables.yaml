@@ -1,0 +1,4 @@
+baseProtocol: https
+baseHost: service.example
+basePort: 443
+requestId: "${__UUID()}"

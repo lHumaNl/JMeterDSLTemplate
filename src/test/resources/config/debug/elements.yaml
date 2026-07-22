@@ -1,0 +1,12 @@
+httpDefaults:
+  protocol: "${baseProtocol}"
+  host: "${baseHost}"
+  port: "${basePort}"
+  connectionTimeout: 10s
+  responseTimeout: 30s
+jtl:
+  path: build/results/debug/run.jtl
+  allFields: true
+  saveAsXml: true
+resultsTree:
+  limit: 100
